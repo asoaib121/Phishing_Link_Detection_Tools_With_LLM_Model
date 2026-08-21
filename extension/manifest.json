@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "AI Phishing Shield",
+  "version": "1.0.0",
+  "description": "Auto-detect phishing websites while browsing.",
+  "permissions": ["tabs", "activeTab"],
+  "host_permissions": ["http://localhost:3000/*", "<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "AI Phishing Shield",
+    "default_popup": "popup.html"
+  }
+}

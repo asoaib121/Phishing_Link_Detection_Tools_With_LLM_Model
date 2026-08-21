@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberShield AI - Enterprise Threat Intelligence Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body class="cyber-app-body">
+    <!-- Ambient Cyber Glow -->
+    <div class="ambient-glow" aria-hidden="true">
+      <div class="glow-orb orb-1"></div>
+      <div class="glow-orb orb-2"></div>
+    </div>
+
+    <!-- Top Enterprise Navbar Header -->
+    <header class="cyber-navbar">
+      <div class="navbar-inner">
+        <div class="app-logo">
+          <span class="logo-icon">🛡️</span>
+          <div class="logo-text-group">
+            <span class="logo-title">CyberShield <span class="cyan">AI</span></span>
+            <span class="logo-subtitle">Enterprise Threat Intelligence Studio</span>
+          </div>
+        </div>
+
+        <nav class="nav-center-tabs" aria-label="Main Navigation">
+          <button type="button" class="top-tab-btn active" data-tab="tab-scanners">🛡️ Scan Workspace</button>
+          <button type="button" class="top-tab-btn" data-tab="tab-gemini">🤖 Gemini AI Studio</button>
+          <button type="button" class="top-tab-btn" data-tab="tab-dashboard">📊 Analytics & History</button>
+          <button type="button" class="top-tab-btn" data-tab="tab-api">🔌 API & Docs</button>
+        </nav>
+
+        <div class="nav-right-actions">
+          <div class="status-indicator-pill" id="backendStatusPill">
+            <span class="online-dot" id="backendStatusDot"></span>
+            <span id="backendStatusText">AI Threat Engine Online</span>
+          </div>
+          <button type="button" class="btn-theme-toggle" id="themeToggleBtn" title="Toggle Light/Dark Theme">
+            <span id="themeIcon">🌙</span>
+            <span id="themeText">Dark</span>
+          </button>
+          <button type="button" class="btn-user-profile" id="loginModalTriggerBtn">
+            <span id="userIconDisplay">👤</span>
+            <span id="userNameDisplay">Admin Sign In</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <div class="app-main-layout">
+      <!-- Left Sidebar Navigation -->
+      <aside class="left-sidebar">
+        <div class="sidebar-nav-section">
+          <span class="section-label">SCAN ENGINES</span>
+          <button type="button" class="side-link active" data-scanner="url" data-tab="tab-scanners">
+            <span class="s-icon">🔗</span> URL Scanner
+          </button>
+          <button type="button" class="side-link" data-scanner="email" data-tab="tab-scanners">
+            <span class="s-icon">📧</span> Email Scanner
+          </button>
+          <button type="button" class="side-link" data-scanner="website" data-tab="tab-scanners">
+            <span class="s-icon">🌐</span> Website Scanner
+          </button>
+          <button type="button" class="side-link" data-scanner="file" data-tab="tab-scanners">
+            <span class="s-icon">📁</span> File & Image Scan
+          </button>
+        </div>
+
+        <div class="sidebar-nav-section">
+          <span class="section-label">AI & TOOLS</span>
+          <button type="button" class="side-link" data-tab="tab-gemini">
+            <span class="s-icon">🤖</span> Gemini 3.6 Flash
+          </button>
+          <button type="button" class="side-link" id="openChatSidebarBtn">
+            <span class="s-icon">💬</span> AI Threat Advisor
+          </button>
+        </div>
+
+        <div class="sidebar-nav-section">
+          <span class="section-label">REPORTS</span>
+          <button type="button" class="side-link" id="sidebarPdfBtn">
+            <span class="s-icon">📄</span> Export PDF Report
+          </button>
+          <button type="button" class="side-link" id="sidebarJsonBtn">
+            <span class="s-icon">📊</span> Export JSON
+          </button>
+          <button type="button" class="side-link" id="sidebarCsvBtn">
+            <span class="s-icon">📑</span> Export CSV Metrics
+          </button>
+          <label class="side-export-toggle" title="Include raw scan metrics in exports">
+            <input type="checkbox" id="exportRawMetricsToggle" checked />
+            <span>Include raw metrics</span>
+          </label>
+        </div>
+
+        <div class="sidebar-footer">
+          <span>🛡️ CyberShield AI v2.4</span>
+          <small>© 2026 Powered by Gemini 3.6</small>
+        </div>
+      </aside>
+
+      <!-- Center Main Content Workspace -->
+      <main class="main-content-workspace">
+        <!-- TAB 1: SCAN WORKSPACE -->
+        <div class="tab-content active" id="tab-scanners">
+          <!-- Hero Title Header -->
+          <div class="workspace-hero-banner">
+            <div>
+              <span class="hero-badge-sm">⚡ NEXT-GEN AI CYBERSECURITY</span>
+              <h1>Detect Phishing & <span class="gradient-text">Zero-Day Threats</span></h1>
+              <p>Scan links, email content, HTML code, and files with Google Gemini 3.6 Flash & Explainable AI (XAI).</p>
+            </div>
+          </div>
+
+          <!-- Scanner Input Card -->
+          <section class="cyber-card scanner-card">
+            <!-- Dynamic Engine Header Bar (Zero Duplication on Desktop) -->
+            <div class="scanner-card-header">
+              <div class="scanner-title-group">
+                <span class="scanner-icon" id="scannerIcon">🔗</span>
+                <div>
+                  <h3 id="scannerTitle">URL THREAT SCANNER</h3>
+                  <p id="scannerDesc">Enter a suspicious URL to analyze for phishing & zero-day threat indicators</p>
+                </div>
+              </div>
+              <!-- Mobile-Only Engine Switcher (Hidden on Desktop) -->
+              <div class="scanner-mode-tabs mobile-only-tabs">
+                <button type="button" class="mode-tab active" data-scanner="url">🔗 URL</button>
+                <button type="button" class="mode-tab" data-scanner="email">📧 Email</button>
+                <button type="button" class="mode-tab" data-scanner="website">🌐 Web</button>
+                <button type="button" class="mode-tab" data-scanner="file">📁 File</button>
+              </div>
+            </div>
+
+            <!-- Form 1: URL Scanner -->
+            <form id="urlScanForm" class="scanner-form active">
+              <div class="input-glow-bar">
+                <input id="targetLink" type="url" placeholder="Paste suspicious URL (e.g. https://paypal-security.xyz/verify)" required />
+                <button type="submit" class="btn-primary-glow" id="urlScanSubmitBtn">🔍 Scan Link</button>
+                <button type="button" class="btn-secondary-glow" id="sandboxBtn">🔮 Live Sandbox</button>
+              </div>
+              <div class="feature-badges-row">
+                <span class="f-badge">✔ Homograph Spoofing Check</span>
+                <span class="f-badge">✔ High-Risk TLD (.xyz, .top)</span>
+                <span class="f-badge">✔ Credential Lure Detection</span>
+                <span class="f-badge">✔ Gemini 3.6 Flash XAI</span>
+              </div>
+            </form>
+
+            <!-- Form 2: Email Classifier Form Card -->
+            <form id="emailScanForm" class="scanner-form input-mode-card email-mode-card hidden">
+              <div class="mode-card-header">
+                <div class="mode-icon-badge purple-badge">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </div>
+                <div class="mode-card-info">
+                  <h4>Analyze Email with Gemini AI</h4>
+                  <p>Paste suspicious email content, SMS, or message lures...</p>
+                </div>
+              </div>
+              <textarea id="emailText" rows="4" placeholder="Paste suspicious email text, headers, or phishing lures here..." required></textarea>
+              <div class="form-btn-row">
+                <button type="submit" class="btn-primary-glow" id="emailScanSubmitBtn">📧 Analyze Email with Gemini AI</button>
+              </div>
+            </form>
+
+            <!-- Form 3: Web Content Analyzer Form Card -->
+            <form id="contentScanForm" class="scanner-form input-mode-card html-mode-card hidden">
+              <div class="mode-card-header">
+                <div class="mode-icon-badge blue-badge">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                </div>
+                <div class="mode-card-info">
+                  <h4>Analyze HTML Content</h4>
+                  <p>Paste website HTML source code, form tags, or login frames...</p>
+                </div>
+              </div>
+              <textarea id="websiteContent" rows="4" placeholder="Paste website HTML source code or form tags here..." required></textarea>
+              <div class="form-btn-row">
+                <button type="submit" class="btn-primary-glow" id="contentScanSubmitBtn">🌐 Analyze HTML Content</button>
+              </div>
+            </form>
+
+            <!-- Form 4: File & Image Scanner Form Card -->
+            <form id="fileScanForm" class="scanner-form input-mode-card file-mode-card hidden">
+              <div class="mode-card-header">
+                <div class="mode-icon-badge amber-badge">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+                    <polyline points="13 2 13 9 20 9" />
+                  </svg>
+                </div>
+                <div class="mode-card-info">
+                  <h4>Scan Uploaded File</h4>
+                  <p>Upload a file or screenshot for deep AI-powered threat analysis...</p>
+                </div>
+              </div>
+              <div class="file-drop-area-modern">
+                <input id="targetFile" type="file" accept=".txt,.html,.js,.zip,image/*,video/*" />
+                <div class="drop-label-row">
+                  <svg class="cloud-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                  <div>
+                    <strong id="fileSelectLabel">Choose file</strong> <span>or drag & drop</span>
+                    <small id="fileSelectSub">Supports: PDF, DOCX, TXT, ZIP, Images</small>
+                  </div>
+                </div>
+              </div>
+              <div class="form-btn-row">
+                <button type="submit" class="btn-primary-glow" id="fileScanSubmitBtn">📁 Scan Uploaded File</button>
+              </div>
+            </form>
+
+            <!-- Quick Simulation Link -->
+            <div class="simulation-row">
+              <button type="button" id="simulateBtn" class="btn-text-action">🧪 Test Phishing Sample</button>
+              <span id="simulationOutput" class="sim-out-text"></span>
+            </div>
+          </section>
+
+          <!-- Threat Detection Result & XAI Radar Section -->
+          <section class="cyber-card result-dashboard-card" id="resultCard">
+            <div class="result-header-row">
+              <h2>Threat Analysis Result & XAI Explanation</h2>
+              <span class="risk-pill-badge" id="riskLevelBadge">Scan Ready</span>
+            </div>
+
+            <div class="result-top-overview">
+              <!-- 3D Threat Gauge Meter -->
+              <div class="overview-box score-box">
+                <span class="box-label">THREAT SCORE</span>
+                <div class="gauge-meter-wrapper">
+                  <svg viewBox="0 0 120 120" class="gauge-svg">
+                    <circle cx="60" cy="60" r="50" class="gauge-bg"></circle>
+                    <circle cx="60" cy="60" r="50" class="gauge-meter" id="gaugeCircle"></circle>
+                  </svg>
+                  <div class="gauge-val">
+                    <span id="riskScore">0</span>
+                    <small>/100</small>
+                  </div>
+                </div>
+                <span class="score-status-text" id="prediction">No Scan Performed</span>
+              </div>
+
+              <!-- Metrics & Classification -->
+              <div class="overview-box metrics-box">
+                <span class="box-label">CLASSIFICATION & METRICS</span>
+                <div class="metrics-list">
+                  <div class="m-item">
+                    <span>AI Prediction:</span>
+                    <strong id="predictionVal">-</strong>
+                  </div>
+                  <div class="m-item">
+                    <span>Confidence Score:</span>
+                    <strong id="confidence">0%</strong>
+                  </div>
+                  <div class="m-item">
+                    <span>Risk Level:</span>
+                    <strong id="riskLevelText">-</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Threat Indicators -->
+              <div class="overview-box indicators-box">
+                <span class="box-label">EXTRACTED THREAT INDICATORS</span>
+                <ul id="threatList" class="indicators-list">
+                  <li>Run a scan to extract threat indicators.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- EXPLAINABLE AI (XAI) SUMMARY - 4 Executive Cards -->
+            <div class="xai-explanation-section">
+              <h3>🤖 Gemini AI Explainable Summary (XAI)</h3>
+              <div class="xai-4-grid">
+                <div class="xai-card blue">
+                  <div class="xai-card-title">01 <span>Threat Executive Summary</span></div>
+                  <p id="xaiSum1">Scan a target URL or email to view real-time threat analysis.</p>
+                </div>
+                <div class="xai-card purple">
+                  <div class="xai-card-title">02 <span>Risk Factors & Lures</span></div>
+                  <p id="xaiSum2">Homograph domain spoofing, suspicious TLDs, and credential lures.</p>
+                </div>
+                <div class="xai-card amber">
+                  <div class="xai-card-title">03 <span>Key Threat Indicators</span></div>
+                  <p id="xaiSum3">Homograph, Suspicious TLD, Credential Lures</p>
+                </div>
+                <div class="xai-card green">
+                  <div class="xai-card-title">04 <span>Recommended Action</span></div>
+                  <p id="xaiSum4">Do not click links or enter credentials. Report suspicious threats.</p>
+                </div>
+              </div>
+
+              <div class="xai-cta-row">
+                <button type="button" class="btn-ask-ai-cta" id="askAiAboutScanBtn">
+                  💬 Ask AI Cyber Advisor About This Scan
+                </button>
+                <button type="button" class="btn-export-inline" id="resultExportPdfBtn">
+                  📄 Export PDF
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Interactive Global Threat Risk Map -->
+          <section class="cyber-card threat-map-card" id="threatMapCard">
+            <div class="threat-map-header">
+              <div>
+                <h2>🌍 Interactive Risk Map</h2>
+                <p id="threatMapMeta">World threat visualization — server / IP origins for scanned targets</p>
+              </div>
+              <div class="threat-map-legend">
+                <span class="legend-dot high"></span> High Risk
+                <span class="legend-dot mid"></span> Medium
+                <span class="legend-dot low"></span> Low / Info
+              </div>
+            </div>
+            <div id="threatMap" class="threat-map-canvas" aria-label="World threat risk map"></div>
+            <ul id="threatMapMarkerList" class="threat-map-list"></ul>
+          </section>
+
+          <!-- Sandbox Preview Card -->
+          <section class="cyber-card sandbox-preview-card hidden" id="sandboxCard">
+            <div class="sandbox-header">
+              <div>
+                <h2>URL Sandbox Emulation Preview</h2>
+                <p id="sandboxMeta">Containerized URL behavior inspection</p>
+              </div>
+              <span class="badge" id="mockupBadge">Sandboxed</span>
+            </div>
+
+            <div class="browser-mockup-frame">
+              <div class="mockup-bar">
+                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                <div class="mockup-url" id="mockupUrlText">https://example.com</div>
+              </div>
+              <div class="mockup-viewport" id="mockupBody">
+                <iframe id="sandboxFrame" title="Sandbox URL Preview" class="sandbox-frame" src="about:blank"></iframe>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 2: GEMINI STUDIO -->
+        <div class="tab-content" id="tab-gemini">
+          <div class="page-view-header">
+            <h2>🤖 Google Gemini AI Integration Studio</h2>
+            <p>Configure API key, model selection (`gemini-3.6-flash`), system prompt tuning, and live verification diagnostics.</p>
+          </div>
+
+          <section class="cyber-card" id="geminiStudioCard">
+            <div class="gemini-card-header">
+              <div>
+                <h2>Google Gemini API Management & Diagnostics</h2>
+                <p class="section-desc">Verify real-time Google AI Studio API key connectivity and model endpoints.</p>
+              </div>
+              <span class="badge" id="geminiStatusBadge">Checking API...</span>
+            </div>
+
+            <form id="geminiConfigForm" class="form-grid">
+              <div class="form-group">
+                <label for="geminiApiKeyInput">Gemini API Key:</label>
+                <div class="input-with-toggle">
+                  <input id="geminiApiKeyInput" type="password" placeholder="AQ.Ab8RN..." autocomplete="off" />
+                  <button type="button" class="btn-icon" id="toggleApiKeyVisibility" title="Toggle Key Visibility">👁️</button>
+                </div>
+              </div>
+
+              <div class="form-row split-2">
+                <div class="form-group">
+                  <label for="geminiModelSelect">Gemini Model:</label>
+                  <select id="geminiModelSelect">
+                    <option value="gemini-3.6-flash" selected>gemini-3.6-flash (Recommended)</option>
+                    <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                    <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                    <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+                    <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+                    <option value="gemini-1.5-pro">gemini-1.5-pro</option>
+                  </select>
+                </div>
+                <div class="form-group checkbox-group">
+                  <label class="inline">
+                    <input type="checkbox" id="geminiSearchGrounding" checked /> Enable Google Search Grounding
+                  </label>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button type="submit" class="btn-primary-glow" id="saveGeminiConfigBtn">Save Configuration</button>
+                <button type="button" class="btn-secondary-glow" id="checkGeminiApiBtn">
+                  🔍 Test Gemini API Connection
+                </button>
+              </div>
+            </form>
+
+            <div class="diagnostic-box hidden" id="geminiDiagnosticBox">
+              <div class="diagnostic-header">
+                <h4>Live API Diagnostic Results</h4>
+                <span class="latency-pill" id="geminiLatencyPill">0 ms</span>
+              </div>
+              <p id="geminiDiagMessage" class="diag-message"></p>
+              <div class="diag-detail-grid">
+                <div><strong>Active Model:</strong> <span id="diagModel">-</span></div>
+                <div><strong>Status:</strong> <span id="diagStatus">-</span></div>
+                <div><strong>Search Grounding:</strong> <span id="diagGrounding">-</span></div>
+                <div><strong>System Instruction:</strong> <span class="text-success">Active (4-Step Cybersecurity XAI)</span></div>
+              </div>
+              <div class="sample-response-container">
+                <strong>Gemini Live Verification Response:</strong>
+                <pre id="geminiSampleReply" class="mono-box text-wrap"></pre>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 3: DASHBOARD & HISTORY -->
+        <div class="tab-content" id="tab-dashboard">
+          <div class="page-view-header">
+            <h2>📊 Analytics Dashboard & Security History</h2>
+            <p>Real-time telemetry, threat detection rates, risk trend analysis, and printable PDF reports.</p>
+          </div>
+
+          <div class="grid-2-col">
+            <section class="cyber-card">
+              <h2>User Analytics Dashboard</h2>
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-num" id="totalScans">0</div>
+                  <div class="stat-label">Total Scans Performed</div>
+                </div>
+                <div class="stat-card phishing">
+                  <div class="stat-num" id="phishingRate">0%</div>
+                  <div class="stat-label">Phishing Detection Rate</div>
+                </div>
+                <div class="stat-card legit">
+                  <div class="stat-num" id="legitRate">0%</div>
+                  <div class="stat-label">Legitimate Clean Rate</div>
+                </div>
+              </div>
+              <h3>Recent Risk Trend</h3>
+              <ul id="trendList" class="trend-list"></ul>
+            </section>
+
+            <section class="cyber-card">
+              <h2>Standard Report Generation</h2>
+              <p class="section-desc">Download complete threat analysis reports in structured format.</p>
+              <div class="btn-row export-format-row">
+                <button type="button" class="btn-primary-glow" id="downloadReportBtn">Download JSON</button>
+                <button type="button" class="btn-secondary-glow" id="downloadPdfReportBtn">Download PDF</button>
+                <button type="button" class="btn-secondary-glow" id="downloadCsvReportBtn">Download CSV</button>
+              </div>
+              <label class="export-raw-toggle">
+                <input type="checkbox" id="exportRawMetricsToggleDash" checked />
+                Include raw scan metrics in JSON / CSV / PDF appendix
+              </label>
+              <pre id="reportPreview" class="mono-box preview-box"></pre>
+            </section>
+          </div>
+
+          <section class="cyber-card margin-top" id="compareScansCard">
+            <div class="compare-header-row">
+              <div>
+                <h2>🔬 Scan History Comparison & LLM Re-Analysis</h2>
+                <p class="section-desc">Select any 2 scans (same or cross-category: URL, Email, Web, File) for side-by-side metrics and Gemini deep explanation.</p>
+              </div>
+              <div class="compare-actions">
+                <button type="button" class="btn-secondary-glow" id="runCompareBtn">Compare Selected</button>
+                <button type="button" class="btn-primary-glow" id="runReanalyzeBtn">LLM Deep Re-Analyze</button>
+                <button type="button" class="btn-export-inline" id="exportComparePdfBtn">📄 Export Comparison PDF</button>
+              </div>
+            </div>
+            <div id="compareSelectionMeta" class="compare-selection-meta">No scans selected</div>
+            <div id="compareResultsPanel" class="compare-results-panel hidden">
+              <div class="compare-metrics-grid" id="compareMetricsGrid"></div>
+              <div class="compare-deep-box">
+                <h3>Gemini Deep Threat Analysis</h3>
+                <pre id="compareDeepExplanation" class="mono-box preview-box"></pre>
+              </div>
+              <div class="compare-deep-box">
+                <h3>Actionable Remediation</h3>
+                <ul id="compareRemediationList" class="remediation-list"></ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="cyber-card margin-top">
+            <h2>Recent Scan History</h2>
+            <p class="section-desc">Use checkboxes to pick exactly 2 scans for comparison. Badges show URL / Email / Web / File categories.</p>
+            <ul id="historyList" class="history-list"></ul>
+          </section>
+        </div>
+
+        <!-- TAB 4: API & DOCUMENTS -->
+        <div class="tab-content" id="tab-api">
+          <div class="page-view-header">
+            <h2>🔌 REST API Documentation & Browser Extension</h2>
+            <p>Integrate CyberShield AI threat detection into your applications and Chrome extension workflows.</p>
+          </div>
+
+          <div class="grid-2-col">
+            <section class="cyber-card">
+              <h2>REST API Endpoints</h2>
+              <ul class="api-list">
+                <li><code>POST /scan-url</code> — Rule check + brand impersonation + whois age</li>
+                <li><code>POST /scan-email</code> — Rule checks + Gemini XAI</li>
+                <li><code>POST /scan-website</code> — HTML / DOM / iframe analysis</li>
+                <li><code>POST /scan-file</code> — Hash / entropy / macro / API flags</li>
+                <li><code>POST /api/reanalyze</code> — Universal LLM deep explanation</li>
+                <li><code>POST /api/compare-scans</code> — Cross-category scan comparison</li>
+                <li><code>POST /api/chat</code> — AI Cyber Threat Intelligence Agent</li>
+                <li><code>POST /api/threat-geo</code> — Hostname/IP geolocation for risk map</li>
+                <li><code>POST /api/check-gemini</code> — Live Gemini API verification check</li>
+                <li><code>GET /dashboard</code> — Global telemetry analytics</li>
+                <li><code>GET /history</code> — Recent scan logs</li>
+              </ul>
+            </section>
+
+            <section class="cyber-card">
+              <h2>Browser Extension Support</h2>
+              <p>Integrate with Chrome Extension content script / background worker to scan active tabs in real-time.</p>
+              <p>Pre-configured demo extension files are located in the <code>/extension</code> directory.</p>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- CYBER AUTH / LOGIN MODAL -->
+    <div id="authModal" class="cyber-modal-backdrop hidden">
+      <div class="cyber-modal-card">
+        <div class="modal-header">
+          <div class="m-title">
+            <span>🛡️ CyberShield AI Sign In</span>
+            <p>Access your enterprise threat studio workspace</p>
+          </div>
+          <button type="button" class="modal-close" id="closeAuthModalBtn">×</button>
+        </div>
+
+        <form id="authLoginForm" class="auth-form">
+          <div class="form-group">
+            <label for="authEmail">Email Address</label>
+            <input type="email" id="authEmail" value="admin@cybershield.ai" placeholder="user@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" value="password123" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn-primary-glow full-width">Sign In to Dashboard</button>
+          <button type="button" id="demoAdminBtn" class="btn-demo-auth">⚡ One-Click Demo Admin Sign In</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Floating Loading Overlay -->
+    <div id="loadingOverlay" class="loading hidden">
+      <div class="spinner-container">
+        <div class="spinner-ring"></div>
+        <p id="loadingText">Running AI security scan...</p>
+      </div>
+    </div>
+
+    <!-- AI Cyber Assistant Chat Widget -->
+    <div id="chatWidget" class="chat-widget">
+      <button type="button" id="chatToggleBtn" class="chat-fab" aria-label="Open cybersecurity chat">
+        <span class="chat-fab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" />
+            <path d="M9.5 12.2l1.8 1.8 3.4-3.6" />
+          </svg>
+        </span>
+        <span class="chat-fab-pulse" aria-hidden="true"></span>
+      </button>
+
+      <section id="chatPanel" class="chat-panel hidden" aria-label="AI Cybersecurity Assistant">
+        <header class="chat-header">
+          <div>
+            <h3>AI Cyber Threat Advisor</h3>
+            <p id="chatContextLabel" class="chat-context">General Advisor Mode</p>
+          </div>
+          <button type="button" id="chatCloseBtn" class="chat-close" aria-label="Close chat">×</button>
+        </header>
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-form">
+          <input
+            id="chatInput"
+            type="text"
+            placeholder="Ask about phishing, domain safety, or this scan..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn btn-primary chat-send">Send</button>
+        </form>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>

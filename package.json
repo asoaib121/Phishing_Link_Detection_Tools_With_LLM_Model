@@ -1,0 +1,26 @@
+{
+  "name": "ai_project",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:python": "python app.py",
+    "share": "npx localtunnel --port 3000",
+    "share:cloudflare": "npx @cloudflare/cloudflared tunnel --url http://localhost:3000",
+    "test": "echo \"No tests configured\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@google/genai": "^2.18.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.8",
+    "leaflet": "^1.9.4",
+    "multer": "^2.1.1"
+  }
+}
