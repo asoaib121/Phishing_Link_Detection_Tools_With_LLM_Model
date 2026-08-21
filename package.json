@@ -1,5 +1,5 @@
 {
-  "name": "ai_project",
+  "name": "cybershield-llm-phishing-detector",
   "version": "1.0.0",
   "main": "server.js",
   "scripts": {
@@ -9,10 +9,20 @@
     "share:cloudflare": "npx @cloudflare/cloudflared tunnel --url http://localhost:3000",
     "test": "echo \"No tests configured\""
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "keywords": [
+    "phishing-detection",
+    "cybersecurity",
+    "llm",
+    "gemini",
+    "xai",
+    "threat-intelligence"
+  ],
+  "author": "asoaib121",
+  "contributors": [
+    "Md Rafiuddin Khan Rafi (UI Design) <https://github.com/mdrafiuddinkhanrafi>"
+  ],
+  "license": "MIT",
+  "description": "CyberShield AI — LLM-powered phishing and cyber threat detection studio with XAI reports, chat advisor, and risk map.",
   "dependencies": {
     "@google/genai": "^2.18.0",
     "cors": "^2.8.6",
