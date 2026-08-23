@@ -1,9 +1,16 @@
 .env
 node_modules/
 .venv/
+ml/.venv/
+ml/models/checkpoints/
 __pycache__/
 *.pyc
 .idea/
 .DS_Store
 .vercel
 scratch/
+data/
+*.db
+*.db-wal
+*.db-shm
+
